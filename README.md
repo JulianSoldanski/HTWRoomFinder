@@ -72,25 +72,6 @@ For today, "free" is computed from the current wall-clock time. For future
 days it's computed from 00:00, so you see the full day's free window per
 room.
 
-## Publishing to GitHub Pages
-
-The `docs/` folder is a self-contained static site. It loads a single
-`docs/data.json` snapshot and does all of the "is this room free right now"
-logic client-side in JS — no server needed.
-
-`docs/data.json` is rebuilt from the local SQLite DB by `build.py`, which
-applies the same room-type allowlist as `app.py` and **strips the
-`lecturer` column** (DSGVO — see [Caveats](#caveats)).
-
-Deploy flow (manual — no Action):
-
-```bash
-python scrape.py all    # refresh the local DB (data/htw.db, gitignored)
-python build.py         # write docs/data.json from the DB, sans lecturer
-git add docs/data.json
-git commit -m "data refresh"
-git push
-```
 
 Then in the repo on GitHub: *Settings → Pages → Source: main / docs*.
 
